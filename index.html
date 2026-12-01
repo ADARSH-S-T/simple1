@@ -4,50 +4,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CyberNex Network Test</title>
 
-    <meta name="description"
-          content="Controlled network traffic testing page">
+    <title>CyberNex Automatic Network Test</title>
 
+    <meta name="description" content="Automatic HTTPS network traffic testing">
     <meta name="author" content="CyberNex Test">
 </head>
 
 <body>
-    <h1>CyberNex Network Testing</h1>
-
-    <p>This page generates HTTPS requests for testing
-       network traffic analysis.</p>
-
-    <button onclick="generateTraffic()">
-        Generate Test Traffic
-    </button>
-
-    <p id="status">Waiting for test...</p>
+    <h1>CyberNex Automatic Network Test</h1>
+    <p id="status">Initializing network test...</p>
 
     <script>
         async function generateTraffic() {
             const status = document.getElementById("status");
 
-            status.innerText = "Generating HTTPS requests...";
-
             const urls = [
                 "https://example.com/",
-                "https://www.iana.org/",
-                "https://example.com/"
+                "https://www.iana.org/"
             ];
 
-            for (const url of urls) {
-                try {
-                    await fetch(url, { mode: "no-cors" });
-                    console.log("Request attempted:", url);
-                } catch (error) {
-                    console.log("Request failed:", error);
+            // Generate traffic for 3 rounds automatically
+            for (let round = 1; round <= 3; round++) {
+                status.innerText =
+                    `Running network test: Round ${round} of 3`;
+
+                for (const url of urls) {
+                    try {
+                        await fetch(url, {
+                            mode: "no-cors",
+                            cache: "no-store"
+                        });
+
+                        console.log(
+                            `Round ${round}: HTTPS request attempted to ${url}`
+                        );
+                    } catch (error) {
+                        console.error(
+                            `Round ${round}: Request failed`,
+                            error
+                        );
+                    }
+                }
+
+                // Wait 2 seconds before the next round
+                if (round < 3) {
+                    await new Promise(resolve =>
+                        setTimeout(resolve, 2000)
+                    );
                 }
             }
 
             status.innerText =
-                "Test traffic generation completed. Check your capture.";
+                "All 3 network traffic rounds completed.";
         }
+
+        // Automatically start when the page loads
+        window.addEventListener("load", generateTraffic);
     </script>
 </body>
 </html>
