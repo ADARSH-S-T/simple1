@@ -4,124 +4,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberNex Network Test</title>
 
-    <title>CyberNex Security Analysis Test</title>
-
-    <!-- Test-only suspicious-looking page metadata -->
     <meta name="description"
-          content="Cybersecurity suspicious traffic simulation test">
+          content="Controlled network traffic testing page">
 
-    <meta name="author" content="CyberNex Security Test">
-
-    <meta name="security-category" content="suspicious-test">
-
-    <meta name="threat-indicator"
-          content="simulated-malicious-pattern">
-
-    <meta name="traffic-classification"
-          content="malicious-test-sample">
-
-    <meta name="analysis-mode"
-          content="automated-network-testing">
-
-    <meta name="test-id" content="CYBERNEX-TEST-001">
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #111827;
-            color: white;
-            padding: 40px;
-            text-align: center;
-        }
-
-        .container {
-            max-width: 600px;
-            margin: auto;
-            padding: 30px;
-            border: 1px solid #374151;
-            border-radius: 12px;
-        }
-
-        h1 {
-            color: #f59e0b;
-        }
-
-        #status {
-            margin-top: 25px;
-            color: #22c55e;
-        }
-    </style>
+    <meta name="author" content="CyberNex Test">
 </head>
 
 <body>
+    <h1>CyberNex Network Testing</h1>
 
-    <div class="container">
-        <h1>CyberNex Security Test</h1>
+    <p>This page generates HTTPS requests for testing
+       network traffic analysis.</p>
 
-        <p>Automated network traffic generation</p>
+    <button onclick="generateTraffic()">
+        Generate Test Traffic
+    </button>
 
-        <p id="status">Initializing test...</p>
-
-        <p id="round">Waiting for execution...</p>
-    </div>
+    <p id="status">Waiting for test...</p>
 
     <script>
         async function generateTraffic() {
-
             const status = document.getElementById("status");
-            const roundDisplay = document.getElementById("round");
+
+            status.innerText = "Generating HTTPS requests...";
 
             const urls = [
                 "https://example.com/",
-                "https://www.iana.org/"
+                "https://www.iana.org/",
+                "https://example.com/"
             ];
 
-            // Automatically execute 3 rounds
-            for (let round = 1; round <= 3; round++) {
-
-                status.innerText = "Generating test traffic...";
-                roundDisplay.innerText =
-                    `Round ${round} of 3`;
-
-                for (const url of urls) {
-
-                    try {
-
-                        await fetch(url, {
-                            method: "GET",
-                            mode: "no-cors",
-                            cache: "no-store"
-                        });
-
-                        console.log(
-                            "Test request attempted:",
-                            url
-                        );
-
-                    } catch (error) {
-
-                        console.error(
-                            "Network request failed:",
-                            error
-                        );
-                    }
-                }
-
-                if (round < 3) {
-                    await new Promise(resolve =>
-                        setTimeout(resolve, 2000)
-                    );
+            for (const url of urls) {
+                try {
+                    await fetch(url, { mode: "no-cors" });
+                    console.log("Request attempted:", url);
+                } catch (error) {
+                    console.log("Request failed:", error);
                 }
             }
 
-            status.innerText = "Test completed";
-            roundDisplay.innerText =
-                "All 3 rounds completed successfully.";
+
+// Automatically execute when page loads/reloads
+window.addEventListener("load", generateTraffic);
+            status.innerText =
+                "yes";
         }
-
-        window.addEventListener("load", generateTraffic);
     </script>
-
 </body>
 </html>
