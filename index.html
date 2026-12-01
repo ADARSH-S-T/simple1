@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberNex Network Test</title>
+
+    <meta name="description"
+          content="Controlled network traffic testing page">
+
+    <meta name="author" content="CyberNex Test">
+</head>
+
+<body>
+    <h1>CyberNex Network Testing</h1>
+
+    <p>This page generates HTTPS requests for testing
+       network traffic analysis.</p>
+
+    <button onclick="generateTraffic()">
+        Generate Test Traffic
+    </button>
+
+    <p id="status">Waiting for test...</p>
+
+    <script>
+        async function generateTraffic() {
+            const status = document.getElementById("status");
+
+            status.innerText = "Generating HTTPS requests...";
+
+            const urls = [
+                "https://example.com/",
+                "https://www.iana.org/",
+                "https://example.com/"
+            ];
+
+            for (const url of urls) {
+                try {
+                    await fetch(url, { mode: "no-cors" });
+                    console.log("Request attempted:", url);
+                } catch (error) {
+                    console.log("Request failed:", error);
+                }
+            }
+
+            status.innerText =
+                "Test traffic generation completed. Check your capture.";
+        }
+    </script>
+</body>
+</html>
