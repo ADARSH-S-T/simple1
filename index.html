@@ -5,49 +5,109 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>CyberNex Automatic Network Test</title>
+    <title>CyberNex Security Analysis Test</title>
 
-    <meta name="description" content="Automatic HTTPS network traffic testing">
-    <meta name="author" content="CyberNex Test">
+    <!-- Test-only suspicious-looking page metadata -->
+    <meta name="description"
+          content="Cybersecurity suspicious traffic simulation test">
+
+    <meta name="author" content="CyberNex Security Test">
+
+    <meta name="security-category" content="suspicious-test">
+
+    <meta name="threat-indicator"
+          content="simulated-malicious-pattern">
+
+    <meta name="traffic-classification"
+          content="malicious-test-sample">
+
+    <meta name="analysis-mode"
+          content="automated-network-testing">
+
+    <meta name="test-id" content="CYBERNEX-TEST-001">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111827;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            padding: 30px;
+            border: 1px solid #374151;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #f59e0b;
+        }
+
+        #status {
+            margin-top: 25px;
+            color: #22c55e;
+        }
+    </style>
 </head>
 
 <body>
-    <h1>CyberNex Automatic Network Test</h1>
-    <p id="status">Initializing network test...</p>
+
+    <div class="container">
+        <h1>CyberNex Security Test</h1>
+
+        <p>Automated network traffic generation</p>
+
+        <p id="status">Initializing test...</p>
+
+        <p id="round">Waiting for execution...</p>
+    </div>
 
     <script>
         async function generateTraffic() {
+
             const status = document.getElementById("status");
+            const roundDisplay = document.getElementById("round");
 
             const urls = [
                 "https://example.com/",
                 "https://www.iana.org/"
             ];
 
-            // Generate traffic for 3 rounds automatically
+            // Automatically execute 3 rounds
             for (let round = 1; round <= 3; round++) {
-                status.innerText =
-                    `Running network test: Round ${round} of 3`;
+
+                status.innerText = "Generating test traffic...";
+                roundDisplay.innerText =
+                    `Round ${round} of 3`;
 
                 for (const url of urls) {
+
                     try {
+
                         await fetch(url, {
+                            method: "GET",
                             mode: "no-cors",
                             cache: "no-store"
                         });
 
                         console.log(
-                            `Round ${round}: HTTPS request attempted to ${url}`
+                            "Test request attempted:",
+                            url
                         );
+
                     } catch (error) {
+
                         console.error(
-                            `Round ${round}: Request failed`,
+                            "Network request failed:",
                             error
                         );
                     }
                 }
 
-                // Wait 2 seconds before the next round
                 if (round < 3) {
                     await new Promise(resolve =>
                         setTimeout(resolve, 2000)
@@ -55,12 +115,13 @@
                 }
             }
 
-            status.innerText =
-                "All 3 network traffic rounds completed.";
+            status.innerText = "Test completed";
+            roundDisplay.innerText =
+                "All 3 rounds completed successfully.";
         }
 
-        // Automatically start when the page loads
         window.addEventListener("load", generateTraffic);
     </script>
+
 </body>
 </html>
